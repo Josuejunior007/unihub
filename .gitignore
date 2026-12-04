@@ -1,0 +1,27 @@
+# Java / Maven
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# Ambientes e segredos
+.env
+.env.local
+.env.*.local
+
+# IDEs e SO
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Harness / temporários locais
+.dsh-tmp/

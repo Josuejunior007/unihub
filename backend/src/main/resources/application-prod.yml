@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/unihub}
+    username: ${DATABASE_USER:unihub}
+    password: ${DATABASE_PASSWORD:unihub}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  forward-headers-strategy: framework
+
+logging:
+  level:
+    root: INFO

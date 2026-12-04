@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: unihub-postgres
+    environment:
+      POSTGRES_DB: unihub
+      POSTGRES_USER: unihub
+      POSTGRES_PASSWORD: unihub
+    ports:
+      - "5432:5432"
+    volumes:
+      - unihub-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unihub -d unihub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: unihub-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - unihub-redis-data:/data
+
+volumes:
+  unihub-pg-data:
+  unihub-redis-data:
