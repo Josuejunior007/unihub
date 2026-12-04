@@ -45,9 +45,11 @@ cd backend
 ./mvnw spring-boot:run            # Linux/macOS
 ```
 
-- API: <http://localhost:8080/api/v1>
-- Health: <http://localhost:8080/actuator/health>
-- H2 console (dev): <http://localhost:8080/h2-console> — JDBC `jdbc:h2:mem:unihub`, usuário `sa`, senha vazia.
+- API: <http://localhost:8081/api/v1>
+- Health: <http://localhost:8081/actuator/health>
+- H2 console (dev): <http://localhost:8081/h2-console> — JDBC `jdbc:h2:mem:unihub`, usuário `sa`, senha vazia.
+
+> A porta padrão é **8081** para evitar conflito com serviços que já usam a 8080 (comum no Windows). Ajuste com `PORT` (backend) e `VITE_API_PROXY_TARGET` (frontend).
 
 O perfil `dev` (padrão) cria dados de demonstração automaticamente.
 
@@ -68,7 +70,7 @@ npm install
 npm run dev
 ```
 
-- SPA: <http://localhost:5173> (proxy `/api` → `http://localhost:8080`).
+- SPA: <http://localhost:5173> (proxy `/api` → `http://localhost:8081`).
 
 ## Testes
 

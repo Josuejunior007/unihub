@@ -1,7 +1,7 @@
 # Contrato de API — UniHub v1
 
 > Fonte da verdade para o backend (`backend/`) e o frontend (`frontend/`).
-> Base URL local: `http://localhost:8080/api/v1` · Frontend em dev usa proxy `/api` → `http://localhost:8080`.
+> Base URL local: `http://localhost:8081/api/v1` · Frontend em dev usa proxy `/api` → `http://localhost:8081`.
 
 ## Convenções
 

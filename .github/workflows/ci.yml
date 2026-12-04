@@ -59,6 +59,7 @@ jobs:
       - name: Subir a API com perfil prod e validar o health
         env:
           SPRING_PROFILES_ACTIVE: prod
+          PORT: 8081
           DATABASE_URL: jdbc:postgresql://localhost:5432/unihub
           DATABASE_USER: unihub
           DATABASE_PASSWORD: unihub
@@ -66,7 +67,7 @@ jobs:
         run: |
           java -jar target/unihub-api-*.jar > app.log 2>&1 &
           for i in $(seq 1 40); do
-            if curl -sf http://localhost:8080/actuator/health > /dev/null; then
+            if curl -sf http://localhost:8081/actuator/health > /dev/null; then
               echo "API saudável: Flyway aplicado e schema validado."
               exit 0
             fi
