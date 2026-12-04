@@ -16,7 +16,7 @@ Implementação da fundação do sistema a partir do entregável de levantamento
 | Notificações central + push/e-mail/Telegram (adaptadores de desenvolvimento) | ✅ integrações reais na Fase 1 |
 | Métricas do COPEX | ✅ |
 | UniHub Copilot | ⚠️ stub determinístico (RAG + LLM na Fase 2) |
-| SPA React + TypeScript + Tailwind | 🚧 em construção |
+| SPA React + TypeScript + Tailwind | ✅ build verificado · fluxos essenciais |
 | Flyway + `ddl-auto: validate` (PostgreSQL 15) | ✅ validado por teste |
 | Docker Compose + GitHub Actions | ✅ |
 
