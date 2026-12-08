@@ -46,7 +46,17 @@ unihub:
     provedor: ${UNIHUB_NOTIFICACOES_PROVEDOR:dev}
     limite-compatibilidade: 60
   copilot:
-    provedor: ${UNIHUB_COPILOT_PROVEDOR:stub}
+    # auto     -> DeepSeek quando DEEPSEEK_API_KEY estiver definida; senao, stub
+    # stub     -> respostas deterministicas com os metadados da vaga (sem chamadas externas)
+    # deepseek -> forca a API da DeepSeek (falha na subida se faltar a chave)
+    provedor: ${UNIHUB_COPILOT_PROVEDOR:auto}
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      modelo: ${DEEPSEEK_MODELO:deepseek-flash}
+      timeout-segundos: ${DEEPSEEK_TIMEOUT_SEGUNDOS:45}
+      max-tokens: ${DEEPSEEK_MAX_TOKENS:700}
+      temperatura: ${DEEPSEEK_TEMPERATURA:0.3}
 
 logging:
   level:

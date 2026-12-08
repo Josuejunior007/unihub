@@ -1,18 +1,24 @@
 package br.edu.unit.unihub.integration;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
 /**
- * Adaptador determinístico do MVP: responde apenas com os metadados oficiais
+ * Adaptador determinístico: responde apenas com os metadados oficiais
  * fornecidos pelo backend e declara limitações (RN18). Sem chamadas externas.
+ *
+ * <p>Ativado quando {@code unihub.copilot.provedor=stub} ou quando não há chave
+ * da DeepSeek configurada. Ver {@code CopilotConfig}.
  */
-@Component
-@ConditionalOnProperty(prefix = "unihub.copilot", name = "provedor",
-        havingValue = "stub", matchIfMissing = true)
 public class StubCopilotClient implements CopilotClient {
+
+    private static final Logger log = LoggerFactory.getLogger(StubCopilotClient.class);
+
+    public StubCopilotClient() {
+        log.info("UniHub Copilot em modo STUB: respostas determinísticas, sem chamadas de IA.");
+    }
 
     @Override
     public Resposta responder(String pergunta, String dossieVaga) {

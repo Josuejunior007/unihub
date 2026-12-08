@@ -25,6 +25,19 @@ public record AppProperties(
     public record Notificacoes(String provedor, int limiteCompatibilidade) {
     }
 
-    public record Copilot(String provedor) {
+    public record Copilot(String provedor, Deepseek deepseek) {
+
+        /**
+         * Credenciais e ajustes da API DeepSeek (formato OpenAI). {@code apiKey} vem
+         * sempre de variável de ambiente e nunca é versionada.
+         */
+        public record Deepseek(
+                String apiKey,
+                String baseUrl,
+                String modelo,
+                Integer timeoutSegundos,
+                Integer maxTokens,
+                Double temperatura) {
+        }
     }
 }

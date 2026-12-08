@@ -40,7 +40,7 @@ A fundação operacional está pronta para execução local (H2 em dev/testes, P
 | Notificações | RF11–RF14; RN09, RN10 | Parcial | Central de notificações, preferências por canal/tipo e fluxo de vínculo do Telegram implementados; envios reais por Brevo, FCM e Telegram ainda usam adaptadores de desenvolvimento. |
 | Métricas ao COPEX | RF23 | Parcial | Painel básico de acessos, conversão de inscrições, distribuição por curso/turno e por faixa de compatibilidade; matrizes de relatórios a homologar com o COPEX. |
 | SPA React (fluxos essenciais) | RF01–RF25 | Pronto | Login, cadastro, recuperação de senha, home, busca, detalhe, inscrições, perfil, notificações e painéis do docente e do COPEX. |
-| UniHub Copilot | RF28, RF29; RN18; RNF13 | Pendente (stub) | Contratos de API prontos com adaptador determinístico; RAG de editais, Gemini Flash, streaming e higienização de PII ainda não implementados. |
+| UniHub Copilot | RF28, RF29; RN18; RNF13 | Integração DeepSeek (opt-in) | Contratos de API prontos com adaptador DeepSeek (`deepseek-flash`) e stub determinístico; higienização de PII/CPF implementada; RAG de editais, streaming e avaliação de qualidade ainda não implementados. |
 | Infraestrutura local e CI | RNF06 (parcial), RNF11 | Pronto | Flyway, perfis de execução, `docker-compose` com PostgreSQL 15 e Redis provisionado, CI do backend e do frontend. |
 | Deploy e operação | RNF05, RNF10 | Pendente | Não há ambiente em nuvem publicado; backup, monitoramento e homologação cross-browser pendentes. |
 | Acessibilidade e LGPD | RNF07, RNF08 | Pendente | Mascaramento de CPF e tokens seguros já implementados; auditoria WCAG 2.2 AA, consentimento explícito e canal de revogação/exclusão pendentes. |
@@ -50,7 +50,7 @@ A fundação operacional está pronta para execução local (H2 em dev/testes, P
 | Tema | Exigência do levantamento | Situação na fundação | Encaminhamento |
 |---|---|---|---|
 | Redis | Sessões e cache do motor de recomendação (§8 de requisitos) | JWT stateless; Redis apenas provisionado no `docker-compose` | Fase 2: cache de recomendação; decisão sobre sessão registrada em ADR. |
-| Copilot | RF28/RF29 com IA contextual e RAG | Adaptador determinístico (stub) | Fase 2: RAG + Gemini Flash. |
+| Copilot | RF28/RF29 com IA contextual e RAG | Adaptador DeepSeek (sem RAG) | Fase 2: RAG de editais + citação de fontes. |
 | Canais de notificação | RF11/RF12/RF14 com envio real e RNF04 (≤ 1 h) | Adaptadores de desenvolvimento registram em log/central | Fase 1: Brevo, FCM e Telegram reais. |
 | Relatórios | RF23 e matrizes de visualização homologadas | Métricas básicas na API e painel inicial | Fase 2: relatórios avançados após homologação do COPEX. |
 | Taxa de conversão | RF23 cita "taxas de conversão de inscrições" sem fórmula | Contrato define inscrições ÷ alunos ativos | Validar definição com o COPEX na Fase 2. |
@@ -102,7 +102,7 @@ A fundação operacional está pronta para execução local (H2 em dev/testes, P
 
 **Entregáveis por requisito:**
 
-- Pipeline RAG de editais institucionais em PDF (parsing, vetorização e citação de fontes) integrado ao Gemini Flash para o Copilot — RF28; RNF13; RN18; resposta com streaming em até 5 segundos e higienização de PII/CPF antes da API externa.
+- Pipeline RAG de editais institucionais em PDF (parsing, vetorização e citação de fontes) integrado ao DeepSeek para o Copilot — RF28; RNF13; RN18; resposta com streaming em até 5 segundos e higienização de PII/CPF antes da API externa.
 - Apoio ao docente para geração assistida de descrições e requisitos a partir de tópicos-chave — RF29.
 - Relatórios analíticos avançados, com acessos, conversão e distribuição demográfica por curso e turno para o COPEX — RF23; matrizes de visualização homologadas com o COPEX antes da implementação.
 - Redis para cache do motor de recomendação (e decisão registrada sobre sessão, mantendo o JWT quando não houver requisito que exija estado) — restrição técnica da §8.
@@ -162,7 +162,7 @@ A fundação operacional está pronta para execução local (H2 em dev/testes, P
 |---|---|---|---|---|
 | S1 | Fase 1 | Integrações reais de notificação | RF11, RF12, RF13, RF14; RN09, RN10; RNF04 | Envios reais de e-mail, push e Telegram em homologação; preferências respeitadas e central sempre registrada; vínculo/revogação do Telegram testado; alerta de publicação emitido em ≤ 1 h e aviso de proximidade de encerramento validado (RF14); runbook de chaves e cotas documentado. |
 | S2 | Fase 1 | Deploy em nuvem, usabilidade, acessibilidade e LGPD | RNF01, RNF05 (base), RNF06, RNF07, RNF08; RNF11 | Produção publicada com HTTPS/TLS 1.3 e PostgreSQL 15; backup testado; CI/CD; teste de usabilidade com evidência de ≤ 5 min; correções WCAG 2.2 AA aplicadas; consentimento e revogação/exclusão LGPD ativos. |
-| S3 | Fase 2 | Copilot com RAG e Gemini Flash | RF28, RF29; RN18; RNF13 | Pipeline ingestão/vectorização de editais reais; respostas com fontes e fallback humano; streaming ≤ 5 s; PII/CPF higienizados com teste automatizado; geração assistida de descrição disponível; avaliação de qualidade documentada. |
+| S3 | Fase 2 | Copilot com RAG e DeepSeek | RF28, RF29; RN18; RNF13 | Pipeline ingestão/vectorização de editais reais; respostas com fontes e fallback humano; streaming ≤ 5 s; PII/CPF higienizados com teste automatizado; geração assistida de descrição disponível; avaliação de qualidade documentada. |
 | S4 | Fase 2 | Relatórios, Redis, observabilidade e hardening; início do piloto | RF23; RNF03, RNF05, RNF06, RNF10, RNF11 | Matrizes de relatórios homologadas pelo COPEX; Redis com ADR; p95 ≤ 3 s sob carga nominal; disponibilidade e alertas monitorados; matriz cross-browser; RBAC e testes revisados; piloto departamental em operação assistida. |
 | S5 | Fase 3 | Catálogos configuráveis e base multi-tenant | RNF12; RF02, RF06, RF15, RF23 (impacto) | Catálogos em tabelas configuráveis com migração Flyway dos dados do piloto; API e formulários consumindo catálogo dinâmico; modelo de escopo por campus implantado e testado. |
 | S6 | Fase 3 | Isolamento multicampi, automações de governança e homologação | RNF12; RF21–RF23; RN03–RN05, RN11–RN12; RNF07 | Testes de isolamento por campus; relatórios e pendências filtrados por campus; automações de encerramento/revalidação e rotina LGPD; regressão dos RF01–RF29; primeiro campus adicional homologado. |
@@ -177,7 +177,7 @@ A fundação operacional está pronta para execução local (H2 em dev/testes, P
 
 | Risco | Efeito | Mitigação | Fase |
 |---|---|---|---|
-| Contas e chaves de Brevo, FCM, Telegram, Gemini e domínio institucional | Bloqueiam integrações e notificações reais | Solicitar credenciais no início da fase; manter adaptadores de desenvolvimento; feature flags por ambiente | 1–2 |
+| Contas e chaves de Brevo, FCM, Telegram, DeepSeek e domínio institucional | Bloqueiam integrações e notificações reais | Solicitar credenciais no início da fase; manter adaptadores de desenvolvimento; feature flags por ambiente | 1–2 |
 | Cotas e limites gratuitos (Brevo 300 e-mails/dia; FCM; Telegram 30 mensagens/segundo; push iOS 16.4+) | Notificações incompletas ou atrasadas | Central, push e Telegram como canais primários; e-mail só em fluxos críticos; monitorar cotas e documentar limitações | 1 |
 | PDFs de editais heterogêneos ou digitalizados | RAG impreciso e respostas incompletas | Curadoria de editais-piloto, OCR quando necessário e avaliação por amostra antes do piloto | 2 |
 | Custo e latência do modelo de linguagem | Estouro do orçamento e experiência ruim | Cache, limites de uso, streaming e fallback sem IA | 2 |

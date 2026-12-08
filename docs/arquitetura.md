@@ -12,7 +12,7 @@ flowchart LR
   API --> PUSH[FCM]
   API --> MAIL[Brevo API]
   API --> TG[Telegram Bot API]
-  API --> LLM[LLM API\nGemini Flash]
+  API --> LLM[LLM API\nDeepSeek]
 ```
 
 ## 2. Backend (Java 21 · Spring Boot 3)
@@ -42,7 +42,7 @@ Camadas: controller (DTO/HTTP) → service (transações/regras) → repository 
 | ADR-03 | Senhas com BCrypt(10); CPF normalizado (11 dígitos) e mascarado nos DTOs | RNF06/LGPD |
 | ADR-04 | Compatibilidade calculada sob demanda (leitura), nunca persistida | garante RF04: recálculo automático ao alterar perfil ou vaga |
 | ADR-05 | Notificações via portas (`EmailSender`, `PushSender`, `TelegramSender`) com adaptadores *dev* ativos por padrão | time roda sem chaves de terceiros; produção troca por bean condicional |
-| ADR-06 | Copilot atrás de `CopilotClient` com stub determinístico | desbloqueia RF28/RF29 sem custo; RAG/Gemini entra no roadmap |
+| ADR-06 | Copilot atrás de `CopilotClient` com dois adaptadores: `DeepSeekCopilotClient` (API DeepSeek, opt-in) e `StubCopilotClient` (padrão) | desbloqueia RF28/RF29 sem custo em dev/CI; RAG de editais entra no roadmap |
 | ADR-07 | Versão homologada da vaga guardada como JSON (`versao_homologada`) | RN11/RN12 sem modelagem de versionamento completa |
 | ADR-08 | H2 (modo PostgreSQL) nos testes/dev; Postgres 15 em produção | CI sem infraestrutura; mesma migração Flyway |
 

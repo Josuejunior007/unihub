@@ -103,6 +103,25 @@
 
     <build>
         <plugins>
+            <!--
+                A partir do JDK 23 o javac nao executa mais processadores de anotacao apenas
+                por estarem no classpath: e preciso um -processorpath explicito.
+                Sem isso o Lombok nao gera os getters/setters e a compilacao quebra com
+                "cannot find symbol" em todos os acessores das entidades.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

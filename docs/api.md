@@ -386,4 +386,4 @@ Página de `Notificacao`:
 { "descricaoSugerida": "…", "requisitosSugeridos": { "habilidades": ["JAVA"], "areasEixos": ["TECNOLOGIA"] } }
 ```
 
-> MVP: adaptador determinístico/stub. A integração real (Gemini Flash + RAG de editais) é registrada no roadmap.
+> O adaptador é plugável por `UNIHUB_COPILOT_PROVEDOR`: `stub` (padrão, determinístico e sem chamadas externas) ou `deepseek` (respostas geradas pela API da DeepSeek e restritas aos metadados da vaga — RN18; exige `DEEPSEEK_API_KEY`). CPF/e-mail/telefone são mascarados antes do envio à API externa (RNF13). O pipeline RAG de editais em PDF segue no roadmap (Fase 2).

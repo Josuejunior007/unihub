@@ -203,7 +203,7 @@ export function CopilotPanel({
           </Button>
         </form>
         <p className="text-center text-[11px] text-slate-500">
-          Respostas geradas por IA (MVP com adaptador simulado). Confirme sempre no edital oficial.
+          Respostas geradas por IA. Confirme sempre no edital oficial.
         </p>
       </div>
     </Modal>

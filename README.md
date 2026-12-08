@@ -15,7 +15,7 @@ Implementação da fundação do sistema a partir do entregável de levantamento
 | Inscrições, cancelamento com justificativa (≥ 15 caracteres) e avaliação | ✅ |
 | Notificações central + push/e-mail/Telegram (adaptadores de desenvolvimento) | ✅ integrações reais na Fase 1 |
 | Métricas do COPEX | ✅ |
-| UniHub Copilot | ⚠️ stub determinístico (RAG + LLM na Fase 2) |
+| UniHub Copilot | ✅ API DeepSeek (`deepseek-flash`) automática quando há chave · stub como fallback |
 | SPA React + TypeScript + Tailwind | ✅ build verificado · fluxos essenciais |
 | Flyway + `ddl-auto: validate` (PostgreSQL 15) | ✅ validado por teste |
 | Docker Compose + GitHub Actions | ✅ |
@@ -52,6 +52,21 @@ cd backend
 > A porta padrão é **8081** para evitar conflito com serviços que já usam a 8080 (comum no Windows). Ajuste com `PORT` (backend) e `VITE_API_PROXY_TARGET` (frontend).
 
 O perfil `dev` (padrão) cria dados de demonstração automaticamente.
+
+### UniHub Copilot com IA (opcional)
+
+O provedor é escolhido automaticamente: **se `DEEPSEEK_API_KEY` estiver definida, usa a IA**; sem chave, cai no adaptador determinístico (`stub`), que não faz chamadas externas. Para ligar a IA basta uma variável:
+
+```powershell
+$env:DEEPSEEK_API_KEY = "sk-..."     # https://platform.deepseek.com/api_keys
+.\mvnw.cmd spring-boot:run
+```
+
+Para conferir o modo ativo: `GET http://localhost:8081/actuator/info` → `{"copilot":{"modo":"deepseek","modelo":"deepseek-flash"}}`.
+
+- Modelo padrão `deepseek-flash`; ajuste com `DEEPSEEK_MODELO` (`deepseek-flash` ou `deepseek-v4-pro`).
+- `UNIHUB_COPILOT_PROVEDOR` força o modo: `stub` (sempre determinístico) ou `deepseek` (exige a chave, falha na subida sem ela).
+- A chave é lida só de ambiente e nunca é logada nem versionada. CPF, e-mail e telefone digitados no chat são mascarados antes do envio (RNF13).
 
 ### Contas demo (senha `UniHub@123`)
 
@@ -109,7 +124,7 @@ Na primeira subida o Flyway aplica `backend/src/main/resources/db/migration/V1__
 
 - **Integrações externas** (Brevo, FCM, Telegram) usam adaptadores de desenvolvimento que registram em log e na central; os contratos estão definidos para plugar as chaves reais na Fase 1.
 - **Redis** já provisionado no compose, mas o MVP usa JWT stateless; entra na Fase 2 (revogação/cache do motor).
-- **Copilot** responde de forma determinística com os metadados oficiais (RN18). A integração real (Gemini Flash + RAG de editais) é a Fase 2.
+- **Copilot** usa a API da DeepSeek (`deepseek-flash`) por padrão de configuração, com `CopilotClient` plugável: `UNIHUB_COPILOT_PROVEDOR=deepseek` (exige `DEEPSEEK_API_KEY`) ou `stub` para respostas determinísticas sem rede/custo. As respostas ficam restritas aos metadados oficiais da vaga (RN18) e CPF/e-mail/telefone são higienizados antes do envio (RNF13). RAG de editais em PDF segue na Fase 2.
 - **Vaga em revalidação** (RN11/RN12): sai das listagens, mas o link direto continua exibindo a versão homologada. A listagem com a versão antiga está no backlog.
 - **Segurança/LGPD**: senha BCrypt, CPF mascarado, JWT HS384 com expiração de 8 h, sem PII no token. Consentimento explícito e exclusão de dados ficam no backlog jurídico.
 - **CPF obrigatório no login** (RF01), com validação dos dígitos verificadores e unicidade por conta (RN16).
