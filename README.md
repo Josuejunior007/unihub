@@ -1,5 +1,15 @@
 # UniHub
 
+Estudantes que atuaram no desenvolvimento:
+- José Fellype Da Silva Gomes 
+- José Rafael Do Nascimento Filho 
+- Josué Severino Do Nascimento Junior 
+- Lucas Emanuel Pereira Costa 
+- Luiz Augusto Bezerra Filho
+Professores que auxiliaram no desenvolvimento:
+- Diogenes Carvalho Matias
+- Jonathan da Silva Bandeira
+
 Plataforma web da UNIT para **centralizar oportunidades acadêmicas** (iniciação científica, extensão, projeto integrado, monitoria e vagas de estágio/emprego do Setor de Carreiras) e **recomendar oportunidades por compatibilidade** com o perfil do estudante.
 
 Implementação da fundação do sistema a partir do entregável de levantamento de requisitos: [`docs/requisitos.md`](docs/requisitos.md).
