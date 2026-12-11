@@ -6,6 +6,7 @@ Estudantes que atuaram no desenvolvimento:
 - Josué Severino Do Nascimento Junior 
 - Lucas Emanuel Pereira Costa 
 - Luiz Augusto Bezerra Filho
+
 Professores que auxiliaram no desenvolvimento:
 - Diogenes Carvalho Matias
 - Jonathan da Silva Bandeira
